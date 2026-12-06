@@ -295,7 +295,7 @@ html.wlock,html.wlock body{overflow:hidden}
         <div class="vn" style="left:22.5%;top:13%" data-k="brideName">Trà My</div>
         <div class="fb">
           <div class="inv">Trân trọng kính mời</div>
-          <div class="nm" data-k="guest">Bạn Hạnh</div>
+          <div class="nm" data-k="guestIn">Bạn Hạnh</div>
           <div>Tới dự buổi tiệc mừng lễ thành hôn</div>
           <div>Chung vui cùng gia đình chúng tôi</div>
           <div data-k="partyTime">Vào lúc 17H30</div>
@@ -433,7 +433,7 @@ var MUSIC_SRC="nhac.mp3";
 var SHEET_URL="https://script.google.com/macros/s/AKfycbzu9IEbdE39PRsEN2qai8XYIJOIRPEF5ei7jfjspyzMqVHLPdCfOiUsN_HhehnIyndtXA/exec";
 /* Link Google Apps Script của Google Sheet RIÊNG cho lời chúc (dán link kết thúc bằng /exec vào giữa hai dấu nháy) */
 var WISH_URL="https://script.google.com/macros/s/AKfycbw5re4yOMqv5PzIUbFXeZZ4kx8K0RFBJtyBTdWYJZz4fPmZfWlaB80edGoqNitKv_APHw/exec";
-var D={"guest":"Tên khách mời","groomSur":"Hà","groomName":"Quang Duy","brideSur":"Lương Thị","brideName":"Trà My","gP1":"Ông Hà Quang Thuận","gP2":"Bà Nguyễn Thị Hiên","gAddr":"Thôn Đông Quý, xã Đông Tiền Hải, tỉnh Hưng Yên ","bP1":"Ông Lương Ngọc Hưng","bP2":"Bà Trịnh Thị Mai","bAddr":"Số 41/795, đường Nguyễn Công Trứ, phường Hoa Lư, tỉnh Ninh Bình","homeTitle":"Hôn lễ được cử hành tại tư gia nhà trai","homeTime":"10H30 | Chủ nhật | Ngày 17.01.2027","homeLunar":"Tức ngày 10 tháng 12 năm Bính Ngọ","partyTime":"Vào lúc 9H30","partyDate":"Chủ nhật | Ngày 17 tháng 01 năm 2027","partyLunar":"Tức ngày 10 tháng 12 năm Bính Ngọ","venue":"Tư gia nhà trai","venueAddr":"Thôn Đông Quý - Xã Đông Tiền Hải - Tỉnh Hưng Yên"};
+var D={"guest":"Tên khách mời","guestIn":"Tên khách mời","groomSur":"Hà","groomName":"Quang Duy","brideSur":"Lương Thị","brideName":"Trà My","gP1":"Ông Hà Quang Thuận","gP2":"Bà Nguyễn Thị Hiên","gAddr":"Thôn Đông Quý, xã Đông Tiền Hải, tỉnh Hưng Yên ","bP1":"Ông Lương Ngọc Hưng","bP2":"Bà Trịnh Thị Mai","bAddr":"Số 41/795, đường Nguyễn Công Trứ, phường Hoa Lư, tỉnh Ninh Bình","homeTitle":"Hôn lễ được cử hành tại tư gia nhà trai","homeTime":"10H30 | Chủ nhật | Ngày 17.01.2027","homeLunar":"Tức ngày 10 tháng 12 năm Bính Ngọ","partyTime":"Vào lúc 9H30","partyDate":"Chủ nhật | Ngày 17 tháng 01 năm 2027","partyLunar":"Tức ngày 10 tháng 12 năm Bính Ngọ","venue":"Tư gia nhà trai","venueAddr":"Thôn Đông Quý - Xã Đông Tiền Hải - Tỉnh Hưng Yên"};
 try{var s=null;if(s)for(var k in s)if(k in D)D[k]=s[k]}catch(e){}
 var F=[["Khách mời",[["guest","Tên khách mời (hiện trên phong bì và thiệp)"]]],
 ["Chú rể",[["groomSur","Họ (chữ viết tay)"],["groomName","Tên"]]],
@@ -878,8 +878,9 @@ render();
 </button>
 <div class="ov" id="gOv"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <h2 id="gTitle">Tên khách mời</h2>
-  <p>Tên hiện trên màn hình chào, phong bì và mặt trước thiệp.</p>
-  <label>Họ và tên khách<input id="gName" maxlength="40" autocomplete="off" placeholder="Ví dụ: Anh Minh và gia đình"></label>
+  <p>Nhập riêng tên hiện <b>ngoài thiệp</b> (màn hình chào + phong bì) và tên hiện <b>trong thiệp</b> (mặt trước thiệp).</p>
+  <label>Tên ngoài thiệp (màn hình chào + phong bì)<input id="gName" maxlength="40" autocomplete="off" placeholder="Ví dụ: Anh Minh và gia đình"></label>
+  <label style="margin-top:10px;display:block">Tên trong thiệp (mặt trước thiệp)<input id="gNameIn" maxlength="40" autocomplete="off" placeholder="Để trống = giống tên ngoài thiệp"></label>
   <div class="msg" id="gMsg" role="status"></div>
   <div class="row"><button type="button" id="gClose">Đóng</button><button type="button" class="pri" id="gSave">Lưu tên</button></div>
   <button type="button" class="gcopy" id="gCopy">Sao chép link thiệp có tên này</button>
@@ -889,24 +890,26 @@ render();
 /* sửa tên khách mời: đổi tên trên màn hình chào, phong bì, thiệp; nhớ lại ở lần mở sau; có link riêng cho từng khách */
 (function(){
   var DEF="Tên khách mời",KEYG=(typeof KEY!=="undefined"?KEY:"thiep-cuoi")+"-guest";
-  var ov=$("gOv"),inp=$("gName"),msg=$("gMsg"),opener=null;
+  var ov=$("gOv"),inp=$("gName"),inpIn=$("gNameIn"),msg=$("gMsg"),opener=null;
   function clean(v){return String(v||"").replace(/\s+/g," ").trim().slice(0,40)}
   function cur(){return D.guest&&D.guest!==DEF?D.guest:""}
   function say(t,bad){msg.textContent=t;msg.style.color=bad?"#c0392b":"inherit"}
-  function apply(v){
-    v=clean(v);D.guest=v||DEF;render();
+  function apply(v,vi){
+    v=clean(v);vi=clean(vi);D.guest=v||DEF;D.guestIn=vi||v||DEF;render();
     var g=$("wlGuest");if(g&&!v)g.textContent="Quý khách";
   }
-  function open(){opener=document.activeElement;say("");inp.value=cur();ov.classList.add("on");setTimeout(function(){inp.focus();inp.select()},30)}
+  function open(){opener=document.activeElement;say("");inp.value=cur();inpIn.value=(D.guestIn!==DEF&&D.guestIn!==cur())?D.guestIn:"";ov.classList.add("on");setTimeout(function(){inp.focus();inp.select()},30)}
   function close(){ov.classList.remove("on");if(opener&&opener.focus)try{opener.focus({preventScroll:true})}catch(e){}}
   function save(){
-    var v=clean(inp.value);apply(v);
+    var v=clean(inp.value),vi=clean(inpIn.value);if(vi===v)vi="";apply(v,vi);
     try{v?localStorage.setItem(KEYG,v):localStorage.removeItem(KEYG)}catch(e){}
+    try{vi?localStorage.setItem(KEYG+"-in",vi):localStorage.removeItem(KEYG+"-in")}catch(e){}
     close();
   }
   function link(){
     var u=new URL(location.href);u.hash="";u.search="";
     var n=clean(inp.value);if(n)u.searchParams.set("khach",n);
+    var ni=clean(inpIn.value);if(ni&&ni!==n)u.searchParams.set("trong",ni);
     u.searchParams.set("v","2");
     return u.toString();
   }
@@ -922,10 +925,11 @@ render();
   ov.addEventListener("click",function(e){if(e.target===ov)close()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("on"))close()});
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save()}});
+  inpIn.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save()}});
   /* tên ban đầu: ?khach=... trên link thì ưu tiên, không có thì dùng tên đã lưu */
-  var q="",sv="";
-  try{var p=new URLSearchParams(location.search);q=p.get("khach")||p.get("guest")||""}catch(e){}
-  try{sv=localStorage.getItem(KEYG)||""}catch(e){}
+  var q="",sv="",qi="",svi="";
+  try{var p=new URLSearchParams(location.search);q=p.get("khach")||p.get("guest")||"";qi=p.get("trong")||""}catch(e){}
+  try{sv=localStorage.getItem(KEYG)||"";svi=localStorage.getItem(KEYG+"-in")||""}catch(e){}
   /* chỉ chủ thiệp thấy nút: mở thiệp bằng ?admin=MÃ một lần, trình duyệt sẽ nhớ. ?admin=off để tắt lại */
   var ADMIN="chu-e6a16b",ad="",isAdmin=false;
   try{ad=new URLSearchParams(location.search).get("admin")||""}catch(e){}
@@ -933,7 +937,7 @@ render();
     isAdmin=ad!=="off"&&(ad===ADMIN||localStorage.getItem(KEYG+"-admin")==="1")}catch(e){isAdmin=ad===ADMIN}
   /* link có ?khach=Tên là link của khách: luôn ẩn nút sửa tên */
   if(isAdmin&&!clean(q))$("gOpen").hidden=false;
-  var init=clean(q)||clean(sv);if(init)apply(init);
+  var init=clean(q)||clean(sv);if(init)apply(init,clean(q)?qi:svi);
 })();
 </script>
 </body></html>
